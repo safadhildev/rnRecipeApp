@@ -1,6 +1,3 @@
-/**
- * A recipe category, e.g. "Breakfast". Loaded from recipetypes.json.
- */
 export default class RecipeType {
   constructor({ id, name }) {
     this.id = id;

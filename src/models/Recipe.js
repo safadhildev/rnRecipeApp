@@ -2,13 +2,6 @@ import Ingredient from './Ingredient';
 
 export const TITLE_MAX_LENGTH = 80;
 
-/**
- * A recipe. Redux stores the plain `toJSON()` shape; convert with
- * `Recipe.fromJSON()` when you need the methods.
- *
- * image: { source: 'file', fileName } | null (null shows the placeholder)
- * steps: [{ id, text }]
- */
 export default class Recipe {
   constructor({
     id,
@@ -38,7 +31,6 @@ export default class Recipe {
     return new Recipe(json);
   }
 
-  /** Returns a copy with `patch` applied and `updatedAt` set to `now`. */
   withChanges(patch, now = new Date()) {
     return new Recipe({
       ...this.toJSON(),
@@ -49,7 +41,6 @@ export default class Recipe {
     });
   }
 
-  /** Returns a copy with the title trimmed and blank ingredient/step rows dropped. */
   normalize() {
     return new Recipe({
       ...this.toJSON(),
@@ -59,10 +50,6 @@ export default class Recipe {
     });
   }
 
-  /**
-   * Checks the normalized recipe. Returns `{ field: message }`; empty when valid.
-   * @param {string[]} validTypeIds ids from recipetypes.json
-   */
   validate(validTypeIds) {
     const recipe = this.normalize();
     const errors = {};

@@ -1,8 +1,3 @@
-/**
- * Malaysian recipes shown on first launch. Plain objects in the
- * `Recipe#toJSON()` shape; every `typeId` comes from recipetypes.json. They
- * have no photo, so the UI shows the placeholder image with the title on top.
- */
 const SEEDED_AT = '2026-01-01T00:00:00.000Z';
 
 const ingredients = (prefix, rows) =>
