@@ -1,92 +1,136 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Recipe App
 
-# Getting Started
+A React Native recipe book for iOS and Android. Browse recipes, filter them by type, and add, view, edit or delete your own, with an optional photo. Everything is saved on the device and survives an app restart.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+|                    List                    |                     Filter                     |                     Detail                     |                    Form                    |                     Profile                      |
+| :----------------------------------------: | :--------------------------------------------: | :--------------------------------------------: | :----------------------------------------: | :----------------------------------------------: |
+| ![List](docs/screenshots/android-list.jpg) | ![Filter](docs/screenshots/android-filter.jpg) | ![Detail](docs/screenshots/android-detail.jpg) | ![Form](docs/screenshots/android-form.jpg) | ![Profile](docs/screenshots/android-profile.jpg) |
 
-## Step 1: Start Metro
+iOS: [recipe list](docs/screenshots/ios-list.jpg)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Features
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Requirement                                           | Where                                                               |
+| ----------------------------------------------------- | ------------------------------------------------------------------- |
+| Recipe types loaded from a local `recipetypes.json`   | `src/data/recipetypes.json`, `src/services/RecipeTypeService.js`    |
+| Recipe list filtered by type with a Picker            | `src/screens/RecipeListScreen.js`, `src/components/TypeSelect.js`   |
+| Sample recipes on first launch                        | `src/data/sampleRecipes.js` (8 Malaysian recipes)                   |
+| Add a recipe (photo, title, type, ingredients, steps) | `src/screens/RecipeFormScreen.js`, `src/hooks/useRecipeForm.js`     |
+| Recipe detail, edit and delete                        | `src/screens/RecipeDetailScreen.js`                                 |
+| Data kept across restarts                             | Redux Persist on AsyncStorage, photos in the app's documents folder |
+| iOS and Android                                       | Tested on the iPhone 17 simulator and an Android emulator           |
+| Bonus: Redux                                          | Redux Toolkit with an entity adapter                                |
+| Bonus: hooks                                          | Function components throughout, plus custom hooks in `src/hooks/`   |
+
+The type Picker is `@react-native-picker/picker`. On iOS it opens in a bottom sheet with a wheel and Cancel / Done; on Android it opens as the native dropdown.
+
+## Requirements
+
+- Node 22.11 or newer
+- **iOS:** macOS with Xcode, plus Ruby and Bundler for CocoaPods
+- **Android:** Android Studio with an emulator or device, and JDK 17
+- The React Native [environment setup](https://reactnative.dev/docs/set-up-your-environment) for your platform
+
+## Getting started
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+git clone https://github.com/safadhildev/rnRecipeApp.git
+cd rnRecipeApp
+npm ci
 ```
 
 ### iOS
 
-This project uses CocoaPods for iOS dependencies. (`react-native-image-picker` does not support Swift Package Manager yet.) Install the pods once after cloning:
-
 ```sh
 bundle install
 cd ios && bundle exec pod install && cd ..
+npm run ios
 ```
 
-Then build and run:
+### Android
 
 ```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+npm run android
 ```
 
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+`npm run ios` and `npm run android` start Metro if it isn't already running. To start it on its own, run `npm start`.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Release APK
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```sh
+cd android && ./gradlew assembleRelease
+```
 
-## Step 3: Modify your app
+The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. It's signed with the debug keystore, which is fine for trying the app but not for a store release.
 
-Now that you have successfully run the app, let's make changes!
+## Scripts
 
-Open `App.js` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+| Command                           | What it does          |
+| --------------------------------- | --------------------- |
+| `npm start`                       | Start Metro           |
+| `npm run ios` / `npm run android` | Build and run the app |
+| `npm run lint`                    | ESLint                |
+| `npm test`                        | Jest                  |
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Tech stack
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- React Native 0.89 (New Architecture, Hermes) and React 19, in plain JavaScript
+- Redux Toolkit, React Redux and Redux Persist with AsyncStorage
+- React Navigation 7: a native stack, plus bottom tabs with a custom tab bar
+- `@react-native-picker/picker` for the recipe type filter and field
+- `react-native-image-picker` for the camera and photo library, and `@dr.pogodin/react-native-fs` to store photos
+- `react-native-svg` with `iconoir-react-native` for icons
 
-## Congratulations! :tada:
+## Project structure
 
-You've successfully run and modified your React Native App. :partying_face:
+```
+src/
+  assets/       placeholder image
+  components/   shared UI (Button, TextField, TypeSelect, PickerSheet, RecipeCard, TabBar, ...)
+  data/         recipetypes.json and the sample recipes
+  hooks/        useRecipeForm, useImagePicker, useResponsiveColumns
+  models/       Recipe, Ingredient, RecipeType classes
+  navigation/   root stack, tabs, route names
+  screens/      list, detail, form, profile
+  services/     RecipeTypeService, ImageStorageService
+  store/        Redux store, recipes and recipe types slices
+  theme/        colours, typography, spacing, sizes
+```
 
-### Now what?
+## How it works
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Data
 
-# Troubleshooting
+- **Models:** `Recipe`, `Ingredient` and `RecipeType` are small classes with `fromJSON` / `toJSON`. `Recipe` also has `normalize()`, which trims the title and drops blank rows, and `validate()`, which checks the title, type, ingredients and steps.
+- **Store:** Redux holds only plain JSON, in an entity adapter sorted newest first.
+- **Recipe types:** read from `recipetypes.json` through `RecipeTypeService` when the app starts. They aren't persisted, so editing the JSON file updates the list.
+- **Persistence:** Redux Persist saves only the `recipes` slice to AsyncStorage. On first launch the slice starts with the sample recipes. After that, the saved data replaces them.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Photos
 
-# Learn More
+1. Picking a photo gives a temporary file.
+2. When the recipe is saved, `ImageStorageService.commitImage` copies it into `Documents/recipe-images/`, and the recipe stores only the file name. The full path is rebuilt when the photo is shown, so it still works after iOS changes the app's container path.
+3. Replacing or removing a photo deletes the old file, and deleting a recipe deletes its photo. Leaving the form without saving deletes any photo picked in it.
+4. A recipe without a photo, or whose photo file is missing, shows the placeholder illustration.
 
-To learn more about React Native, take a look at the following resources:
+### Screens
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **List:** a grid that fits 2 to 6 columns depending on the screen width, with a type filter, empty states and an "End of list" footer.
+- **Form:** used for both new and edit. Errors show inline under each field after the first Save tap and clear as you fix them. Saving a new recipe opens its detail screen; saving an edit goes back to it.
+- **Detail:** the photo at the top with the recipe on a sheet below it, ingredient and step counts, and Ingredients / Steps tabs. Delete asks for confirmation first.
+- **Profile:** recipe and type counts, and the app version.
+
+## Testing
+
+```sh
+npm test
+npm run lint
+```
+
+There is one render test for the app. The rest was checked by hand on the iOS simulator and an Android emulator: filtering, add, edit and delete, photos, validation, and data surviving a restart.
+
+## Known limitations
+
+- Authentication and remote recipe types (bonus items) aren't built yet.
+- The "camera access denied" alert hasn't been checked on a real iPhone, because the simulator has no camera.
+- The app is light theme only. Landscape works (the list reflows and the detail screen splits side by side), but it was checked only on Android.
