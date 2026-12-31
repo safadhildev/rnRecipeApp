@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "recipeTypes": [
+    { "id": "breakfast", "name": "Breakfast" },
+    { "id": "appetizer", "name": "Appetizer" },
+    { "id": "main-course", "name": "Main Course" },
+    { "id": "soup", "name": "Soup" },
+    { "id": "salad", "name": "Salad" },
+    { "id": "dessert", "name": "Dessert" },
+    { "id": "beverage", "name": "Beverage" }
+  ]
+}
