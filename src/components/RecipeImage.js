@@ -1,30 +1,27 @@
+import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { placeholderImage } from '../assets/images';
 
-/**
- * A recipe's photo. Without one, shows the placeholder with the title on top.
- *
- * @param {object} props
- * @param {string} props.title recipe title, used as overlay text and a11y label
- * @param {import('react-native').ImageSourcePropType | null} [props.source]
- * @param {import('react-native').StyleProp<import('react-native').ViewStyle>} [props.style]
- */
-export default function RecipeImage({ title, source = null, style }) {
-  const hasPhoto = source != null;
+const RecipeImage = ({ title, source = null, showTitle = true, style }) => {
+  const [failedUri, setFailedUri] = useState(null);
+  const hasPhoto = source != null && source.uri !== failedUri;
+  const decorative = !hasPhoto && !showTitle;
 
   return (
     <View
       style={[styles.container, style]}
-      accessible
-      accessibilityRole="image"
+      accessible={!decorative}
+      importantForAccessibility={decorative ? 'no-hide-descendants' : 'auto'}
+      accessibilityRole={decorative ? undefined : 'image'}
       accessibilityLabel={hasPhoto ? `Photo of ${title}` : title}
     >
       <Image
         source={hasPhoto ? source : placeholderImage}
-        style={StyleSheet.absoluteFill}
+        style={styles.image}
         resizeMode="cover"
+        onError={() => setFailedUri(source?.uri ?? null)}
       />
-      {!hasPhoto && (
+      {!hasPhoto && showTitle && (
         <View style={styles.overlay}>
           <Text style={styles.title} numberOfLines={2}>
             {title}
@@ -33,15 +30,16 @@ export default function RecipeImage({ title, source = null, style }) {
       )}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     aspectRatio: 4 / 3,
     overflow: 'hidden',
   },
+  image: { width: '100%', height: '100%' },
   overlay: {
-    flex: 1,
+    ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
@@ -57,3 +55,5 @@ const styles = StyleSheet.create({
     textShadowRadius: 3,
   },
 });
+
+export default RecipeImage;
