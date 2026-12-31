@@ -19,3 +19,13 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// react-native-image-picker hardcodes compileSdkVersion 35, but RN's fbjni
+// requires 36+. Align it with the app's compileSdk.
+subprojects { subproject ->
+    if (subproject.name == "react-native-image-picker") {
+        subproject.afterEvaluate {
+            subproject.android.compileSdkVersion rootProject.ext.compileSdkVersion
+        }
+    }
+}
