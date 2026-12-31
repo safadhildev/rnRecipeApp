@@ -39,13 +39,15 @@ const IngredientRow = ({ ingredient }) => {
   const quantity = ingredient.quantity.trim();
   return (
     <View
-      style={styles.card}
+      style={[styles.card, styles.ingredientCard]}
       accessible
       accessibilityLabel={
         quantity ? `${ingredient.name}, ${quantity}` : ingredient.name
       }
     >
-      <Text style={[typography.cardTitle, styles.flex]}>{ingredient.name}</Text>
+      <Text style={[typography.cardTitle, styles.ingredientName]}>
+        {ingredient.name}
+      </Text>
       {quantity ? <Text style={styles.quantity}>{quantity}</Text> : null}
     </View>
   );
@@ -332,11 +334,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     ...elevation.card,
   },
+  ingredientCard: { alignItems: 'flex-start' },
+  ingredientName: { flex: 3 },
   stepCard: { alignItems: 'flex-start', gap: 14 },
   quantity: {
     ...typography.label,
-    flexShrink: 0,
-    maxWidth: '40%',
+    flex: 2,
     color: colors.textMuted,
     textAlign: 'right',
   },

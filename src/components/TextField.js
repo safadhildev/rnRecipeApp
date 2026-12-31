@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, sizes, spacing, typography } from '../theme';
 
+const { lineHeight: bodyLineHeight, ...singleLineText } = typography.body;
+
 export const Input = ({
   error,
   multiline = false,
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   input: {
-    ...typography.body,
+    ...singleLineText,
     minHeight: sizes.input,
     borderRadius: radius.md,
     borderWidth: 1,
@@ -97,7 +99,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 0,
   },
-  multiline: { paddingVertical: 14, minHeight: 96 },
+  multiline: { lineHeight: bodyLineHeight, paddingVertical: 14, minHeight: 96 },
   focused: { borderWidth: 1.5, borderColor: colors.accentText },
   error: { borderWidth: 1.5, borderColor: colors.danger },
   errorText: { ...typography.caption, color: colors.danger, marginTop: 6 },
