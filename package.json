@@ -7,7 +7,8 @@
     "ios": "react-native run-ios",
     "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
     "lint": "eslint .",
-    "start": "react-native start"
+    "start": "react-native start",
+    "build:android": "cd android && ./gradlew assembleRelease && mkdir -p ../build/release && rm -f ../build/release/*.apk && for f in app/build/outputs/apk/release/app-*-release.apk; do abi=${f#app/build/outputs/apk/release/app-}; cp \"$f\" \"../build/release/rnRecipeApp-${abi%-release.apk}.apk\"; done && ls -lh ../build/release/*.apk"
   },
   "dependencies": {
     "@dr.pogodin/react-native-fs": "^2.42.0",
