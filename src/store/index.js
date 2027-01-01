@@ -10,10 +10,12 @@ import {
   REGISTER,
   REHYDRATE,
 } from 'redux-persist';
+import authReducer from './authSlice';
 import recipesReducer from './recipesSlice';
 import recipeTypesReducer from './recipeTypesSlice';
 
 const rootReducer = combineReducers({
+  auth: authReducer,
   recipes: recipesReducer,
   recipeTypes: recipeTypesReducer,
 });

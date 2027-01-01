@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
+import { showError, showSuccess } from '../components/Toast';
 import Recipe from '../models/Recipe';
 import {
   commitImage,
@@ -177,7 +177,11 @@ const useRecipeForm = ({ recipeId, typeId } = {}) => {
     } catch {
       await deleteImage(newFileName);
       setSaving(false);
-      Alert.alert('Could not save the recipe', 'Please try again.');
+      if (existing) {
+        showError("Couldn't save changes", 'Please try again.');
+      } else {
+        showError("Couldn't add the recipe", 'Please try again.');
+      }
       return { ok: false };
     }
     const oldFileName = existing?.image?.fileName;
@@ -188,6 +192,12 @@ const useRecipeForm = ({ recipeId, typeId } = {}) => {
     await discardTempImage(tempUri);
     setSaving(false);
     setSavedId(id);
+    const savedTitle = values.title.trim();
+    if (existing) {
+      showSuccess('Changes saved', `${savedTitle} was updated.`);
+    } else {
+      showSuccess('Recipe added', `${savedTitle} was saved.`);
+    }
     return { ok: true, recipeId: id };
   }, [values, validTypeIds, existing, tempUri, dispatch]);
 

@@ -37,8 +37,8 @@ export const { selectAll: selectAllRecipes, selectById: selectRecipeById } =
 
 export const removeRecipe = recipeId => async (dispatch, getState) => {
   const recipe = selectRecipeById(getState(), recipeId);
-  dispatch(recipeRemoved(recipeId));
   await deleteImage(recipe?.image?.fileName);
+  dispatch(recipeRemoved(recipeId));
 };
 
 export const selectRecipesByType = createSelector(

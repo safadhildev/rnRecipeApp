@@ -18,6 +18,8 @@ export const colors = {
   onDark: '#FFFFFF',
   onDarkMuted: '#A7B29A',
   danger: '#C2362B',
+  dangerSoft: '#FDEEEC',
+  dangerOnPrimary: '#8F2219',
   disabledBg: '#ECF1E4',
   disabledText: '#9AA392',
   scrim: 'rgba(26, 36, 16, 0.45)',

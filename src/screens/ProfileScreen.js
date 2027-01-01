@@ -1,9 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import pkg from '../../package.json';
-import Icon from '../components/Icon';
+import { showError } from '../components/Toast';
+import Button from '../components/Button';
 import ScreenContainer from '../components/ScreenContainer';
 import { useTabBarInset } from '../components/TabBar';
+import { isSessionError } from '../services/authErrorMessage';
+import useAuth from '../hooks/useAuth';
 import { selectAllRecipes } from '../store/recipesSlice';
 import { selectRecipeTypes } from '../store/recipeTypesSlice';
 import { colors, elevation, radius, spacing, typography } from '../theme';
@@ -12,6 +15,29 @@ const ProfileScreen = () => {
   const tabBarInset = useTabBarInset();
   const recipeCount = useSelector(selectAllRecipes).length;
   const typeCount = useSelector(selectRecipeTypes).length;
+  const { user, signOut } = useAuth();
+  const email = user?.email ?? '';
+
+  const confirmLogOut = () => {
+    Alert.alert('Log out?', 'Your recipes stay on this device.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log out',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await signOut();
+          } catch (error) {
+            if (isSessionError(error?.code)) {
+              showError('Session expired', 'Please log in again.');
+              return;
+            }
+            Alert.alert("Couldn't log out", 'Try again.', [{ text: 'OK' }]);
+          }
+        },
+      },
+    ]);
+  };
 
   return (
     <ScreenContainer
@@ -26,18 +52,18 @@ const ProfileScreen = () => {
       <View
         style={[styles.card, styles.profileCard]}
         accessible
-        accessibilityLabel="Guest cook. Recipes are saved on this device"
+        accessibilityLabel={`Signed in as ${email}`}
       >
         <View style={styles.avatar}>
-          <Icon name="user" size={28} color={colors.accentText} />
+          <Text style={[typography.h1, styles.initial]}>
+            {email.charAt(0).toUpperCase()}
+          </Text>
         </View>
         <View style={styles.profileText}>
           <Text style={typography.cardTitle} numberOfLines={1}>
-            Guest cook
+            {email}
           </Text>
-          <Text style={typography.caption}>
-            Recipes are saved on this device
-          </Text>
+          <Text style={typography.caption}>Signed in with email</Text>
         </View>
       </View>
 
@@ -45,6 +71,13 @@ const ProfileScreen = () => {
         <StatCard value={recipeCount} label="recipes" />
         <StatCard value={typeCount} label="recipe types" />
       </View>
+
+      <Button
+        variant="secondary"
+        title="Log out"
+        labelColor={colors.danger}
+        onPress={confirmLogOut}
+      />
 
       <Text
         style={styles.version}
@@ -88,8 +121,9 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.primarySoft,
+    backgroundColor: colors.primary,
   },
+  initial: { color: colors.onPrimary },
   profileText: { flex: 1 },
   stats: { flexDirection: 'row', gap: spacing.md },
   statCard: { flex: 1, padding: spacing.md },

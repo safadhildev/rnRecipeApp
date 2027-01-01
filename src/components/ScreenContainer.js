@@ -7,11 +7,14 @@ const ScreenContainer = ({
   scroll = false,
   edges = ['left', 'right', 'bottom'],
   contentStyle,
+  style,
+  scrollRef,
 }) => {
   return (
-    <SafeAreaView style={styles.safeArea} edges={edges}>
+    <SafeAreaView style={[styles.safeArea, style]} edges={edges}>
       {scroll ? (
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={[styles.scrollContent, contentStyle]}
           keyboardShouldPersistTaps="handled"
         >

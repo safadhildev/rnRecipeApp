@@ -23,6 +23,7 @@ import StepNumber from '../components/StepNumber';
 import TypeBadge from '../components/TypeBadge';
 import { ROUTES } from '../navigation/routes';
 import { getRecipeImageSource } from '../services/ImageStorageService';
+import { showError, showSuccess } from '../components/Toast';
 import { removeRecipe, selectRecipeById } from '../store/recipesSlice';
 import { selectRecipeTypes } from '../store/recipeTypesSlice';
 import { colors, elevation, radius, spacing, typography } from '../theme';
@@ -122,7 +123,12 @@ const RecipeDetailScreen = ({ navigation, route }) => {
         onPress: () => {
           deleting.current = true;
           navigation.goBack();
-          dispatch(removeRecipe(shown.id));
+          const { id, title } = shown;
+          dispatch(removeRecipe(id))
+            .then(() => showSuccess('Recipe deleted', `${title} was removed.`))
+            .catch(() =>
+              showError("Couldn't delete the recipe", 'Please try again.'),
+            );
         },
       },
     ]);

@@ -1,4 +1,7 @@
 export const ROUTES = {
+  LOGIN: 'Login',
+  REGISTER: 'Register',
+  RESET_PASSWORD: 'ResetPassword',
   TABS: 'Tabs',
   RECIPE_LIST: 'RecipeList',
   PROFILE: 'Profile',
