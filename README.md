@@ -108,3 +108,7 @@ npm  run  android
 -  **Form:** used for both new and edit. Errors show inline under each field after the first Save tap and clear as you fix them. Saving a new recipe opens its detail screen; saving an edit goes back to it.
 -  **Detail:** the photo at the top with the recipe on a sheet below it, ingredient and step counts, and Ingredients / Steps tabs. Delete asks for confirmation first.
 -  **Profile:** recipe and type counts, and the app version.
+
+## Design credits
+
+The UI was inspired by the [Recipely – Food Recipe Mobile App UI Kit](https://www.figma.com/community/file/1160186880726418317/free-recipely-food-recipe-mobile-app-ui-kit), a free kit on Figma Community. This app adapts its card layout and pill tab bar with its own lime accent (`#B5E07C`), colours, screens and copy. Icons are from [Iconoir](https://iconoir.com), and the rec
