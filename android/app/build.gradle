@@ -73,6 +73,9 @@ def enableProguardInReleaseBuilds = true
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+def releaseSigningKeys = ['RECIPE_UPLOAD_STORE_FILE', 'RECIPE_UPLOAD_STORE_PASSWORD', 'RECIPE_UPLOAD_KEY_ALIAS', 'RECIPE_UPLOAD_KEY_PASSWORD']
+def hasReleaseSigning = releaseSigningKeys.every { project.hasProperty(it) }
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -101,15 +104,26 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(RECIPE_UPLOAD_STORE_FILE)
+                storePassword RECIPE_UPLOAD_STORE_PASSWORD
+                keyAlias RECIPE_UPLOAD_KEY_ALIAS
+                keyPassword RECIPE_UPLOAD_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            } else {
+                logger.warn('Release signing properties not set; signing the release build with the debug key. See README.')
+                signingConfig signingConfigs.debug
+            }
             minifyEnabled enableProguardInReleaseBuilds
             shrinkResources enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
