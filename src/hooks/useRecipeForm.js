@@ -6,7 +6,7 @@ import {
   commitImage,
   deleteImage,
   discardTempImage,
-  getImageUri,
+  getRecipeImageSource,
 } from '../services/ImageStorageService';
 import {
   recipeAdded,
@@ -141,7 +141,9 @@ const useRecipeForm = ({ recipeId, typeId } = {}) => {
     [],
   );
 
-  const previewUri = tempUri ?? getImageUri(values.image?.fileName);
+  const previewSource = tempUri
+    ? { uri: tempUri }
+    : getRecipeImageSource({ image: values.image });
 
   const submit = useCallback(async () => {
     const found = toRecipe(values).validate(validTypeIds);
@@ -208,7 +210,7 @@ const useRecipeForm = ({ recipeId, typeId } = {}) => {
     errors,
     saving,
     savedId,
-    previewUri,
+    previewSource,
     focusId,
     types,
     setField,

@@ -2,8 +2,8 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radius, sizes, spacing, typography } from '../theme';
 import Icon from './Icon';
 
-const ImagePickerField = ({ uri = null, onPress, onRemove }) => {
-  if (!uri) {
+const ImagePickerField = ({ source = null, onPress, onRemove }) => {
+  if (!source) {
     return (
       <Pressable
         onPress={onPress}
@@ -24,7 +24,7 @@ const ImagePickerField = ({ uri = null, onPress, onRemove }) => {
   return (
     <View style={styles.filled}>
       <Image
-        source={{ uri }}
+        source={source}
         style={styles.photo}
         resizeMode="cover"
         accessible

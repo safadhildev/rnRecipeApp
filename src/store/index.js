@@ -1,6 +1,8 @@
 import { createAsyncStorage } from '@react-native-async-storage/async-storage';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import sampleRecipes from '../data/sampleRecipes';
 import {
+  createMigrate,
   FLUSH,
   PAUSE,
   PERSIST,
@@ -20,9 +22,27 @@ const rootReducer = combineReducers({
   recipeTypes: recipeTypesReducer,
 });
 
+const addSampleImages = state => {
+  const entities = state?.recipes?.entities;
+  if (!entities) {
+    return state;
+  }
+  const next = { ...entities };
+  sampleRecipes.forEach(sample => {
+    const saved = next[sample.id];
+    if (saved && saved.image == null) {
+      next[sample.id] = { ...saved, image: sample.image };
+    }
+  });
+  return { ...state, recipes: { ...state.recipes, entities: next } };
+};
+
+const migrations = { 2: addSampleImages };
+
 const persistConfig = {
   key: 'root',
-  version: 1,
+  version: 2,
+  migrate: createMigrate(migrations, { debug: false }),
   storage: createAsyncStorage('rnRecipeApp'),
   whitelist: ['recipes'],
   timeout: 0,

@@ -60,7 +60,7 @@ const RecipeFormScreen = ({ navigation, route }) => {
           pointerEvents={saving ? 'none' : 'auto'}
         >
           <ImagePickerField
-            uri={form.previewUri}
+            source={form.previewSource}
             onPress={form.pickPhoto}
             onRemove={form.removePhoto}
           />

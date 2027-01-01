@@ -6,6 +6,7 @@ import {
   mkdir,
   unlink,
 } from '@dr.pogodin/react-native-fs';
+import { recipeImages } from '../assets/images';
 
 const IMAGE_DIR = `${DocumentDirectoryPath}/recipe-images`;
 const PICK_OPTIONS = {
@@ -50,6 +51,9 @@ export const getImageUri = fileName => {
 };
 
 export const getRecipeImageSource = recipe => {
+  if (recipe?.image?.source === 'bundled') {
+    return recipeImages[recipe.image.key] ?? null;
+  }
   const uri = getImageUri(recipe?.image?.fileName);
   return uri ? { uri } : null;
 };

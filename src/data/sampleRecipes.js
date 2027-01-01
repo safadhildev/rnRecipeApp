@@ -22,7 +22,7 @@ const recipe = ({
   title,
   typeId,
   description,
-  image: null,
+  image: { source: 'bundled', key: id.slice(4) },
   ingredients: ingredients(id, ingredientRows),
   steps: steps(id, stepRows),
   createdAt: SEEDED_AT,
